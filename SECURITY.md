@@ -111,6 +111,20 @@ When password is changed or reset:
 2. User must re-authenticate
 3. Prevents unauthorized access from old sessions
 
+### 2.5 Brute-Force Protection (Login Lockout)
+
+**Logic**: Implemented in `CustomTokenObtainPairSerializer`
+
+```
+Features:
+✓ Maximum 5 failed login attempts (MAX_ATTEMPTS = 5)
+✓ 30-minute temporary lockout duration (LOCKOUT_MINUTES = 30)
+✓ Automatic reset of attempts on successful login
+✓ Automatic unlock after lockout duration expires
+✓ Detailed error messages explaining remaining lockout time
+✓ Failed attempts logged in PasswordAuditLog
+```
+
 ---
 
 ## 3. Removed Features (INTENTIONALLY)
@@ -191,6 +205,7 @@ add_fieldsets = (
 - [x] Added email enumeration protection (generic messages)
 - [x] Added JWT token invalidation on password change
 - [x] Added comprehensive audit logging
+- [x] Added login brute-force protection (5 attempts, 30 min lockout)
 - [x] Added security documentation in code comments
 
 ---
